@@ -1,0 +1,63 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--fondo:rgba(10,15,30,.84);--borde:rgba(160,185,230,.18);--texto:#e8ecf6;--suave:#9aa6c4;--acento:#f0b35a;color-scheme:dark}
+html,body{height:100%;overflow:hidden;background:#050813;color:var(--texto);font:14px/1.55 Inter,system-ui,sans-serif}
+#cielo{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#cielo:active{cursor:grabbing}
+button,select,input{font:inherit;color:inherit}
+button,select,input[type=date],input[type=number]{background:rgba(255,255,255,.06);border:1px solid var(--borde);border-radius:8px;padding:6px 11px}
+button{cursor:pointer}
+button:hover:not(:disabled){border-color:var(--acento)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+option{background:#0d1428}
+button[aria-pressed=true]{background:rgba(240,179,90,.16);border-color:rgba(240,179,90,.55);color:#ffd9a0}
+header{position:fixed;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:14px 18px;background:linear-gradient(#050813e6,transparent);pointer-events:none}
+header>*{pointer-events:auto}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600}
+h1{font-size:22px}
+h1 em{font-weight:400;color:var(--acento)}
+.campos{display:flex;flex-wrap:wrap;gap:10px;color:var(--suave);font-size:12px}
+.campos label{display:flex;align-items:center;gap:6px}
+.campos select,.campos input{color:var(--texto);font-size:13px}
+#coords{display:flex;gap:10px}
+#coords[hidden]{display:none}
+#coords input{width:86px}
+#capas{position:fixed;right:14px;top:76px;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+#capas button{background-color:var(--fondo);font-size:12px}
+#capas button[aria-pressed=true]{background-color:#2b2620}
+#panel{position:fixed;left:14px;top:76px;width:340px;max-height:calc(100% - 156px);display:flex;flex-direction:column;background:var(--fondo);border:1px solid var(--borde);border-radius:16px;backdrop-filter:blur(10px)}
+.cab{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;color:var(--suave);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.cab button{font-size:11px;padding:3px 9px;text-transform:none;letter-spacing:0}
+#cuerpo{overflow:auto;padding:0 16px 16px}
+#panel.plegado #cuerpo{display:none}
+h2{font-size:23px;line-height:1.2;margin-bottom:4px}
+#meta{color:var(--acento);font-size:12px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.primario{background:var(--acento);border-color:var(--acento);color:#1a1204;font-weight:600}
+#lista{list-style:none;border-top:1px solid var(--borde);padding-top:8px}
+#lista button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;padding:5px 6px;color:var(--suave)}
+#lista button span:last-child{font-variant-numeric:tabular-nums}
+#lista button[aria-current=step]{color:var(--texto);background:rgba(255,255,255,.08)}
+#ficha{position:fixed;right:14px;bottom:76px;max-width:260px;background:var(--fondo);border:1px solid var(--borde);border-radius:12px;padding:10px 14px}
+#ficha strong{display:block;font-family:Fraunces,Georgia,serif;font-size:17px}
+footer{position:fixed;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:12px;background:var(--fondo);border:1px solid var(--borde);border-radius:14px;padding:9px 12px}
+#tiempo{flex:1;min-width:0;accent-color:var(--acento)}
+#hora{min-width:52px;font-weight:600;font-variant-numeric:tabular-nums}
+body.rojo{filter:sepia(1) saturate(6) hue-rotate(-50deg) brightness(.65)}
+@media(max-width:720px){
+  h1{font-size:18px}
+  header{padding:10px}
+  .campos{gap:6px;font-size:0}
+  .campos label{gap:0}
+  .campos select,.campos input{font-size:12px}
+  #coords label{font-size:11px;gap:4px}
+  #capas{top:auto;bottom:calc(46% + 72px);left:0;right:0;flex-direction:row;overflow-x:auto;padding:0 10px}
+  #capas button{white-space:nowrap}
+  #panel{top:auto;left:8px;right:8px;width:auto;bottom:72px;max-height:46%}
+  #panel.plegado~#ficha{bottom:128px}
+  #panel:has(+#ficha){bottom:72px}
+  #ficha{top:96px;bottom:auto;right:8px}
+  footer{left:8px;right:8px;bottom:8px;gap:8px}
+  h2{font-size:19px}
+}
+@media(max-width:720px){body.plegado #capas{bottom:128px}}

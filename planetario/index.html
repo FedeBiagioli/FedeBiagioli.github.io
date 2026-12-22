@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El cielo de esta noche — Planetario interactivo</title>
+<meta name="claude:search" content="Planetario interactivo en español con un recorrido guiado por el cielo de la noche. Se puede mirar alrededor, hacer zoom, cambiar ciudad, fecha y hora, y ver estrellas, constelaciones, planetas y la Luna. Mapa estelar oscuro a pantalla completa.">
+<meta name="description" content="Planetario interactivo con recorrido guiado por el cielo de esta noche.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<canvas id="cielo" tabindex="0" aria-label="Mapa del cielo. Arrastrá o usá las flechas para mirar alrededor, + y - para zoom."></canvas>
+
+<header>
+  <h1>El cielo <em>de esta noche</em></h1>
+  <div class="campos">
+    <label>Lugar <select id="lugar"></select></label>
+    <label>Noche del <input type="date" id="fecha"></label>
+    <span id="coords" hidden>
+      <label>Lat <input type="number" id="lat" step="0.01" min="-89" max="89"></label>
+      <label>Lon <input type="number" id="lon" step="0.01" min="-180" max="180"></label>
+    </span>
+  </div>
+</header>
+
+<nav id="capas" aria-label="Capas">
+  <button data-capa="lineas" aria-pressed="true">Constelaciones</button>
+  <button data-capa="nombres" aria-pressed="true">Nombres</button>
+  <button data-capa="via" aria-pressed="true">Vía Láctea</button>
+  <button data-capa="suelo" aria-pressed="true">Horizonte</button>
+  <button id="cupula">Vista cúpula</button>
+  <button id="rojo" aria-pressed="false">Luz roja</button>
+</nav>
+
+<aside id="panel" aria-live="polite">
+  <div class="cab">
+    <span id="paso">Recorrido guiado</span>
+    <button id="plegar" aria-expanded="true">Ocultar</button>
+  </div>
+  <div id="cuerpo">
+    <h2 id="titulo"></h2>
+    <p id="meta"></p>
+    <p id="texto"></p>
+    <div class="ctrl">
+      <button id="ant">← Anterior</button>
+      <button id="sig" class="primario">Empezar →</button>
+      <button id="auto" aria-pressed="false">Automático</button>
+      <button id="voz" aria-pressed="false" hidden>Narrar</button>
+    </div>
+    <ol id="lista"></ol>
+  </div>
+</aside>
+
+<div id="ficha" hidden></div>
+
+<footer>
+  <button id="play" aria-label="Animar el paso del tiempo">▶</button>
+  <output id="hora">--:--</output>
+  <input type="range" id="tiempo" min="0" max="1000" value="0" aria-label="Hora de la noche">
+  <button id="ahora">Ahora</button>
+</footer>
+
+<script src="astronomy.min.js"></script>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
